@@ -159,28 +159,28 @@ You stay in control the whole way:
 
 ## Tools
 
-The server exposes 27 tools, grouped here by what they do:
+The server exposes 30 tools, grouped here by what they do:
+
+**Getting started and help**
+`get_setup_status`, `search_converly_help`, `contact_converly_support`
 
 **Sites and install**
-`list_sites`, `create_site`, `get_install_snippet`, `get_install_status`
+`list_sites`, `create_site`, `update_site`, `get_install_snippet`, `get_install_status`
 
 **Flows** (a flow fires a conversion when a form is submitted)
 `list_flows`, `get_flow`, `create_flow`, `update_flow`, `validate_flow`, `publish_flow`, `unpublish_flow`, `delete_flow`
 
+**Form and booking tools**
+`list_trigger_types`, `list_trigger_filter_options`, `connect_trigger_source`
+
 **Destinations** (your ad platforms)
-`list_destinations`, `list_destination_types`, `connect_destination`, `check_handoff_status`, `disconnect_destination`, `list_conversions`
+`list_destinations`, `list_destination_types`, `list_action_types`, `connect_destination`, `check_handoff_status`, `disconnect_destination`, `list_conversions`, `create_conversion`
 
 **Conversions and events**
-`list_events`, `get_event_detail`, `send_test_event`
+`list_events`, `get_event_detail`
 
-**Discovery**
-`list_trigger_types`, `list_action_types`
-
-**Account and billing**
-`get_subscription`, `list_plans`, `change_plan`
-
-**Internal traffic**
-`add_internal_traffic_rule`
+**Account**
+`get_subscription`
 
 The server also ships guided **prompts** (one-click workflows in clients that support them): set up conversion tracking, connect an ad platform, and check recent conversions.
 
