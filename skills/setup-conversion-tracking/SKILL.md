@@ -35,18 +35,22 @@ Aim for a published flow as quickly as possible, then get the snippet onto the w
    - **If someone else runs the website,** offer to write a short message the user can forward, with the script tag, where it goes and the guide link.
 
 9. **Verify with a real submission.** Once the snippet is in place, ask the user to submit the form on their website the way a visitor would. Then call `list_events`. Allow a minute, and a little longer for tools that were connected with a sign-in, such as Typeform or Calendly.
-   - **The conversion is there.** Call `get_event_detail` to see what each ad platform did with it. If every platform accepted it, pass on the note that comes with it as written. If one failed, tell the user what they need to do, do your part as the reply says, and offer to make the fix.
+   - **The conversion is there.** Call `get_event_detail` to see what each ad platform did with it. If every platform accepted it, pass on the note that comes with it as written. No consent is not a failure. It proves the script and flow work, but not delivery to an ad platform. Read the consent note as written and do not offer a repair. If a destination failed, tell the user what they need to do, do your part as the reply says, and offer to make the fix. When contact details were not collected, find the test by time and flow without an email filter.
    - **The conversion isn't there.** Call `get_install_status` to find out why.
      - "confirmed" with source "heartbeat" means Converly is running on the site, so the snippet is fine and the form wasn't picked up. Check the flow uses the right form tool and the right page or form, and that the submission really went through.
      - `origin_authorized` false means the website address on the site is wrong. Fix it with `update_site` and ask for another submission.
      - "never_seen" means Converly hasn't seen the script yet, which doesn't mean it isn't installed. Work through the steps the tracking status reply gives.
 
-10. **Wrap up.** End with a short list of the four requirements, each marked done or still to do (including the ad platform's own tag where it is required or recommended), and who needs to do anything that is left (the user, their web developer, or whoever owns the ad account).
+10. **Offer cookie consent after the test.** Only after a conversion arrives, call `get_consent_settings`. If Converly found a banner and no integration is enabled, use the returned banner name and the Cookie Consent tab’s words to explain what enabling changes. Ask once. A no is a full answer, so do not ask again in this setup. Do not mention cookies before this step unless the user asks or the returned installation instructions require it. Give no legal advice.
+
+   If the user says yes, call `enable_consent_integration` with `confirmed_with_user` true and the current revision. If Converly has not seen the selected banner, first ask the user to confirm it is on this website, then pass `banner_confirmed` true. Follow any returned setup instructions. Disabling also requires the user’s yes and `confirmed_with_user` true. If their banner is not listed, offer `contact_converly_support` after asking, with a message starting “Cookie banner request” and including the banner name and website.
+
+11. **Wrap up.** End with a short list of the four requirements, each marked done or still to do (including the ad platform's own tag where it is required or recommended), and who needs to do anything that is left (the user, their web developer, or whoever owns the ad account).
 
 ## When the signals don't show up
 
-- **Look first, then ask.** If you can open web pages, look at the website yourself before asking the user. Check the page for the Converly script and its site key, Google Tag Manager, a cookie banner tool, and a caching plugin. Tell the user what you found. A script added through Tag Manager or held back by a cookie banner won't be visible to you, so ask about those and don't conclude it's missing.
-- **Tag managers and cookie banners.** If the snippet goes through Google Tag Manager or waits for cookie consent, the code only runs after that tag fires or the visitor accepts. Test after accepting cookies. Visitors with privacy signals, or who decline cookies, never show up as "seen".
+- **Look first, then ask.** If you can open web pages, look at the website yourself before asking the user. Check the page for the Converly script and its site key, Google Tag Manager and a caching plugin. Tell the user what you found. A script added through Tag Manager may not be visible in the page source, so do not conclude it is missing.
+- **Tag managers and cookie banners.** Publish the Tag Manager container and follow any extra setup instructions returned for the website’s banner. A visitor who declines can still appear as No consent. Do not ask them to accept cookies just to prove capture. Wix app websites and the older Webflow app keep their own installation rules.
 - **Caching and speed plugins (WP Rocket and similar).** Their JavaScript minify and combine settings can break the snippet. Ask the user to exclude the Converly script from those settings, then clear the site cache and test again.
 - **Converly Webflow app.** Sites set up through the Webflow app don't report as "seen". A real form submission in `list_events` is the proof instead.
 

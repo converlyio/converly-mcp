@@ -159,13 +159,16 @@ You stay in control the whole way:
 
 ## Tools
 
-The server exposes 30 tools, grouped here by what they do:
+The server exposes 34 tools, grouped here by what they do:
 
 **Getting started and help**
 `get_setup_status`, `search_converly_help`, `contact_converly_support`
 
 **Sites and install**
 `list_sites`, `create_site`, `update_site`, `get_install_snippet`, `get_install_status`
+
+**Cookie consent**
+`get_consent_settings`, `enable_consent_integration`, `update_consent_settings`, `disable_consent_integration`
 
 **Flows** (a flow fires a conversion when a form is submitted)
 `list_flows`, `get_flow`, `create_flow`, `update_flow`, `validate_flow`, `publish_flow`, `unpublish_flow`, `delete_flow`
@@ -182,7 +185,13 @@ The server exposes 30 tools, grouped here by what they do:
 **Account**
 `get_subscription`
 
-The server also ships guided **prompts** (one-click workflows in clients that support them): set up conversion tracking, connect an ad platform, and check recent conversions.
+The server also ships guided **prompts** (one-click workflows in clients that support them): set up conversion tracking, connect an ad platform, check recent conversions, and set up cookie consent.
+
+**Set up cookie consent**
+
+Read this website’s cookie consent settings and help me choose its banner integration.
+
+> Help me set up cookie consent in Converly. Start with get_consent_settings for the website I choose. Explain what enabling its banner integration changes and ask before enabling it. If Converly has not seen the banner, confirm it is on this website. If my banner is not listed, offer to contact Converly support after asking me. Give no legal advice.
 
 ## Links
 
